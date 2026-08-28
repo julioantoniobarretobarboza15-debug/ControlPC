@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ControlPC — Entrar</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .login-shell{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-height:100vh;
+  }
+
+  /* ---------- painel ilustrado ---------- */
+  .login-hero{
+    position:relative;
+    background:
+      radial-gradient(circle at 15% 15%, rgba(255,255,255,0.18), transparent 45%),
+      linear-gradient(160deg, var(--purple-300) 0%, var(--purple-600) 120%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px;
+    overflow:hidden;
+  }
+  .login-hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 64px);
+    pointer-events:none;
+  }
+  .login-hero-content{ position:relative; max-width:420px; text-align:left; }
+  .login-hero-content .eyebrow{
+    color:var(--white); opacity:.85; font-weight:600; font-size:13px;
+    letter-spacing:.14em; text-transform:uppercase; margin:0 0 12px;
+  }
+  .login-hero-content h1{
+    color:var(--white); font-size:34px; line-height:1.15; margin:0 0 16px;
+  }
+  .login-hero-content p{
+    color:var(--purple-050); font-size:15px; line-height:1.6; margin:0 0 32px;
+  }
+  .hero-illustration{ width:100%; max-width:340px; display:block; }
+
+  .hero-footer{
+    position:absolute; left:48px; bottom:32px;
+    color:var(--white); opacity:.75; font-size:12px; font-weight:500;
+  }
+
+  /* ---------- painel do formulário ---------- */
+  .login-form-panel{
+    background:var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px 24px;
+  }
+  .login-form{ width:100%; max-width:360px; }
+
+  .brand{ display:flex; align-items:center; gap:14px; margin-bottom:48px; }
+  .brand-mark{
+    width:52px; height:52px; border-radius:14px;
+    background:var(--purple-950);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .brand-mark svg{ width:28px; height:28px; }
+  .brand-word{ font-size:22px; font-weight:700; color:var(--purple-950); }
+
+  .login-form h2{ font-size:24px; margin:0 0 6px; color:var(--purple-950); }
+  .login-form .subtitle{ font-size:14px; color:var(--ink-muted); margin:0 0 32px; }
+
+  .row-between{ display:flex; justify-content:space-between; align-items:center; margin:-8px 0 24px; }
+  .link-muted{ font-size:13px; font-weight:600; color:var(--purple-600); }
+  .link-muted:hover{ text-decoration:underline; }
+
+  .divider{
+    display:flex; align-items:center; gap:12px; margin:28px 0;
+    color:var(--ink-muted); font-size:12px; text-transform:uppercase; letter-spacing:.08em;
+  }
+  .divider::before,.divider::after{ content:""; flex:1; height:1px; background:var(--purple-100); }
+
+  .signup-row{ text-align:center; font-size:14px; color:var(--ink-muted); }
+
+  .page-footer{
+    text-align:center; font-size:12px; color:var(--ink-muted); margin-top:40px;
+  }
+
+  @media (max-width:860px){
+    .login-shell{ grid-template-columns:1fr; }
+    .login-hero{ display:none; }
+    .login-form-panel{ padding:32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="login-shell">
+
+  <!-- painel esquerdo: identidade visual -->
+  <section class="login-hero">
+    <div class="login-hero-content">
+      <p class="eyebrow">Sala de Informática</p>
+      <h1>Cada notebook no lugar certo, sempre.</h1>
+      <p>Registre retiradas e devoluções em lote, acompanhe o status dos aparelhos e organize os carrinhos de carregamento em um só painel.</p>
+
+      <svg class="hero-illustration" viewBox="0 0 340 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de uma mesa com notebook e pasta de papéis">
+        <ellipse cx="150" cy="196" rx="140" ry="14" fill="rgba(36,27,69,0.12)"/>
+        <path d="M40 150 L300 150 L280 190 L60 190 Z" fill="rgba(255,255,255,0.14)" stroke="var(--white)" stroke-width="3" stroke-linejoin="round"/>
+        <line x1="60" y1="190" x2="52" y2="216" stroke="var(--white)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="130" y1="190" x2="126" y2="216" stroke="var(--white)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="210" y1="190" x2="214" y2="216" stroke="var(--white)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="280" y1="190" x2="288" y2="216" stroke="var(--white)" stroke-width="3" stroke-linecap="round"/>
+        <g>
+          <rect x="70" y="86" width="86" height="60" rx="5" fill="none" stroke="var(--white)" stroke-width="3"/>
+          <rect x="60" y="146" width="106" height="8" rx="3" fill="var(--white)"/>
+          <line x1="86" y1="106" x2="140" y2="106" stroke="var(--white)" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+          <line x1="86" y1="120" x2="130" y2="120" stroke="var(--white)" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        </g>
+        <g>
+          <rect x="196" y="96" width="70" height="52" rx="4" fill="none" stroke="var(--white)" stroke-width="3" transform="rotate(-4 231 122)"/>
+          <rect x="192" y="100" width="70" height="52" rx="4" fill="none" stroke="var(--white)" stroke-width="3" transform="rotate(0 227 126)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hero-footer">ControlPC · 3º Ano A — 2026</div>
+  </section>
+
+  <!-- painel direito: formulário -->
+  <section class="login-form-panel">
+    <form class="login-form" autocomplete="off">
+
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="4" width="18" height="12" rx="1.6" stroke="var(--white)" stroke-width="1.7"/>
+            <path d="M2 19h20" stroke="var(--white)" stroke-width="1.7" stroke-linecap="round"/>
+            <rect x="8" y="7.4" width="8" height="6" rx="1" stroke="var(--white)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <span class="brand-word">ControlPC</span>
+      </div>
+
+      <h2>Bem-vindo de volta</h2>
+      <p class="subtitle">Acesse o painel de controle da sala de informática.</p>
+
+      <div class="field">
+        <label for="usuario">Nome de usuário</label>
+        <input id="usuario" name="usuario" type="text" placeholder="ex: samuel.souza" required>
+      </div>
+
+      <div class="field" style="margin-bottom:8px;">
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" placeholder="••••••••" required>
+      </div>
+
+      <div class="row-between">
+        <span></span>
+        <a class="link-muted" href="#">Esqueci minha senha</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+
+      <div class="divider">ou</div>
+
+      <p class="signup-row">Ainda não tem conta? <a class="link-muted" href="#">Cadastre-se</a></p>
+
+      <p class="page-footer">© 2026 ControlPC — desenvolvido pelo 3º Ano A</p>
+    </form>
+  </section>
+
+</div>
+
+</body>
+</html>
