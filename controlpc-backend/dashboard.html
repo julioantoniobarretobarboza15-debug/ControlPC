@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ControlPC — Carrinho 3</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .app-shell{
+    display:grid;
+    grid-template-columns:88px 1fr;
+    grid-template-rows:76px 1fr 56px;
+    grid-template-areas:
+      "sidebar topbar"
+      "sidebar main"
+      "sidebar footer";
+    min-height:100vh;
+  }
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    grid-area:topbar;
+    background:var(--white);
+    border-bottom:1px solid var(--purple-100);
+    display:flex; align-items:center; gap:16px;
+    padding:0 28px;
+  }
+  .icon-btn{
+    width:40px; height:40px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--purple-050); border:none; cursor:pointer; flex:none;
+    color:var(--purple-700);
+  }
+  .icon-btn:hover{ background:var(--purple-300); }
+  .icon-btn svg{ width:20px; height:20px; }
+
+  .search-bar{
+    flex:1; max-width:520px;
+    display:flex; align-items:center; gap:10px;
+    background:var(--purple-050);
+    border-radius:var(--radius-pill);
+    padding:10px 18px;
+  }
+  .search-bar svg{ width:18px; height:18px; color:var(--ink-muted); flex:none; }
+  .search-bar input{
+    border:none; background:none; outline:none;
+    font-size:14px; width:100%; color:var(--purple-950); font-family:var(--font-body);
+  }
+  .search-bar input::placeholder{ color:#A199C4; }
+
+  .user-chip{
+    margin-left:auto;
+    display:flex; align-items:center; gap:10px;
+    font-weight:600; font-size:14px; color:var(--purple-950);
+    padding:6px 8px 6px 6px; border-radius:var(--radius-pill); cursor:pointer;
+  }
+  .user-chip:hover{ background:var(--purple-050); }
+  .avatar{
+    width:32px; height:32px; border-radius:50%;
+    background:var(--purple-600); color:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-weight:700; font-size:14px;
+  }
+
+  /* ---------- sidebar ---------- */
+  .sidebar{
+    grid-area:sidebar;
+    background:var(--purple-800);
+    display:flex; flex-direction:column; align-items:center;
+    padding:20px 0;
+    gap:6px;
+  }
+  .sidebar-home{
+    width:44px; height:44px; border-radius:14px;
+    background:var(--white); color:var(--purple-800);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:26px;
+  }
+  .sidebar-home svg{ width:22px; height:22px; }
+
+  .nav-item{
+    width:56px; padding:10px 0 12px;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    border-radius:14px; cursor:pointer;
+    color:var(--purple-100); opacity:.75;
+  }
+  .nav-item svg{ width:20px; height:20px; }
+  .nav-item span{ font-size:10px; font-weight:600; letter-spacing:.01em; }
+  .nav-item:hover{ opacity:1; background:rgba(255,255,255,0.06); }
+  .nav-item.active{
+    opacity:1; background:var(--purple-600); color:var(--white);
+    box-shadow:0 8px 18px rgba(109,79,224,0.45);
+  }
+
+  /* ---------- main ---------- */
+  .main{
+    grid-area:main;
+    padding:28px 32px 40px;
+    overflow:auto;
+  }
+
+  .main-head{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;
+    margin-bottom:22px;
+  }
+  .main-head h1{ font-size:22px; margin:0; color:var(--purple-950); }
+  .main-head .crumb{ font-size:13px; color:var(--ink-muted); margin:2px 0 0; }
+
+  .filter-row{ display:flex; align-items:center; gap:10px; margin-bottom:28px; flex-wrap:wrap; }
+  .filter-chip{
+    width:40px; height:40px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--purple-600); color:var(--white);
+    font-family:var(--font-display); font-weight:700; font-size:14px;
+    border:none; cursor:pointer; flex:none;
+  }
+  .filter-chip:hover{ background:var(--purple-700); }
+  .filter-chip[aria-pressed="true"]{ box-shadow:0 0 0 3px var(--purple-300); }
+
+  /* ---------- grade de baias (elemento assinatura) ---------- */
+  .cart-frame{
+    background:var(--white);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-card);
+    padding:32px;
+    max-width:760px;
+  }
+  .cart-frame-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
+  .cart-frame-head h2{ font-size:16px; margin:0; color:var(--purple-950); }
+
+  .slot-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(72px, 1fr));
+    gap:16px 14px;
+  }
+  .slot{
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    cursor:pointer;
+  }
+  .slot-number{
+    width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-weight:700; font-size:18px;
+    color:var(--white);
+    box-shadow:0 6px 14px rgba(36,27,69,0.16);
+    border:3px solid var(--white);
+    outline:2px solid transparent;
+    transition:transform .12s ease;
+  }
+  .slot:hover .slot-number{ transform:translateY(-2px); }
+  .slot-label{ font-size:11px; font-weight:600; color:var(--ink-muted); }
+
+  .slot.ok    .slot-number{ background:var(--status-ok); }
+  .slot.use   .slot-number{ background:var(--status-use); }
+  .slot.maint .slot-number{ background:var(--status-maint); }
+  .slot.off   .slot-number,
+  .slot.empty .slot-number{
+    background:var(--purple-050); color:var(--ink-muted);
+    border-style:dashed; border-color:var(--purple-300);
+    box-shadow:none;
+  }
+
+  .legend{ display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:26px; }
+
+  /* ---------- rodapé de suporte ---------- */
+  .support-bar{
+    grid-area:footer;
+    background:var(--purple-800);
+    display:flex; align-items:center; gap:10px;
+    padding:0 28px;
+    color:var(--purple-050);
+    font-size:13px; font-weight:600;
+  }
+  .support-bar svg{ width:18px; height:18px; }
+
+  @media (max-width:720px){
+    .app-shell{ grid-template-columns:72px 1fr; }
+    .main{ padding:20px 16px 32px; }
+    .cart-frame{ padding:22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- sidebar -->
+  <nav class="sidebar" aria-label="Navegação principal">
+    <div class="sidebar-home">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 11 12 4l8 7M6 10v9h12v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg>
+      <span>Visão geral</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Retirada</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M17 7 7 17M7 17h8M7 17V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Devolução</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="12" rx="1.6" stroke="currentColor" stroke-width="1.7"/><path d="M2 19h20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span>Aparelhos</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 21V9l8-5 8 5v12" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 21v-7h6v7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span>Salas</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c1.2-4 4-6 7-6s5.8 2 7 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span>Usuários</span>
+    </div>
+  </nav>
+
+  <!-- topbar -->
+  <header class="topbar">
+    <button class="icon-btn" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input type="text" placeholder="Digite o número do computador...">
+    </div>
+
+    <div class="user-chip">
+      <span class="avatar">S</span>
+      Samuel
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </header>
+
+  <!-- conteúdo principal -->
+  <main class="main">
+    <div class="main-head">
+      <div>
+        <p class="crumb">Aparelhos / Carrinhos</p>
+        <h1>Carrinho de notebooks</h1>
+      </div>
+      <span class="cart-badge">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.35 18h7.3a2 2 0 0 0 1.95-1.6L20 8H6" stroke="var(--white)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="21" r="1.4" fill="var(--white)"/><circle cx="17" cy="21" r="1.4" fill="var(--white)"/></svg>
+        Carrinho 3
+      </span>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter-chip" title="Geral" aria-label="Filtrar: geral" aria-pressed="true">G</button>
+      <button class="filter-chip" title="Tablet" aria-label="Filtrar: tablet" style="background:var(--purple-300);color:var(--purple-950)">T</button>
+      <button class="filter-chip" title="Funcionando" aria-label="Filtrar: funcionando" style="background:var(--status-ok)">F</button>
+      <button class="filter-chip" title="Manutenção" aria-label="Filtrar: manutenção" style="background:var(--status-maint)">M</button>
+    </div>
+
+    <section class="cart-frame">
+      <div class="cart-frame-head">
+        <h2>Baias — Carrinho 3</h2>
+        <span class="status-pill status-ok"><span class="status-dot"></span>16 disponíveis</span>
+      </div>
+
+      <div class="slot-grid" role="list" aria-label="Baias do carrinho 3">
+        <div class="slot ok" role="listitem" title="Notebook 001 — Funcionando"><div class="slot-number">1</div><span class="slot-label">Baia 01</span></div>
+        <div class="slot use" role="listitem" title="Notebook 002 — Em uso"><div class="slot-number">2</div><span class="slot-label">Baia 02</span></div>
+        <div class="slot empty" role="listitem" title="Baia 03 — vazia"><div class="slot-number">3</div><span class="slot-label">Baia 03</span></div>
+        <div class="slot maint" role="listitem" title="Notebook 004 — Em manutenção"><div class="slot-number">4</div><span class="slot-label">Baia 04</span></div>
+        <div class="slot ok" role="listitem" title="Notebook 005 — Funcionando"><div class="slot-number">5</div><span class="slot-label">Baia 05</span></div>
+        <div class="slot ok" role="listitem" title="Notebook 006 — Funcionando"><div class="slot-number">6</div><span class="slot-label">Baia 06</span></div>
+        <div class="slot use" role="listitem" title="Notebook 007 — Em uso"><div class="slot-number">7</div><span class="slot-label">Baia 07</span></div>
+        <div class="slot ok" role="listitem" title="Notebook 008 — Funcionando"><div class="slot-number">8</div><span class="slot-label">Baia 08</span></div>
+        <div class="slot off" role="listitem" title="Notebook 009 — Descartado"><div class="slot-number">9</div><span class="slot-label">Baia 09</span></div>
+        <div class="slot ok" role="listitem" title="Notebook 010 — Funcionando"><div class="slot-number">10</div><span class="slot-label">Baia 10</span></div>
+      </div>
+
+      <div class="legend">
+        <span class="status-pill status-ok"><span class="status-dot"></span>Funcionando</span>
+        <span class="status-pill status-use"><span class="status-dot"></span>Em uso</span>
+        <span class="status-pill status-maint"><span class="status-dot"></span>Manutenção</span>
+        <span class="status-pill status-off"><span class="status-dot"></span>Descartado</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- rodapé -->
+  <footer class="support-bar">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c1.2-4 4-6 7-6s5.8 2 7 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    Suporte
+  </footer>
+
+</div>
+
+</body>
+</html>
